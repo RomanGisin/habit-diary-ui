@@ -1,0 +1,34 @@
+name: CI - Проверка кода
+
+on:
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Установка Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: "npm"
+      - name: Установка зависимостей
+        run: npm ci
+      - name: Проверка оформления кода (ESLint)
+        run: npm run lint
+
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Установка Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: "npm"
+      - name: Установка зависимостей
+        run: npm ci
+      - name: Запуск тестов (Vitest)
+        run: npm test
