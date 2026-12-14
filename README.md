@@ -13,6 +13,7 @@ https://romangisin.github.io/habit-diary-ui/
 Скачать и запустить сервер локально:
 
 docker pull ghcr.io/romangisin/habit-diary:latest
+
 docker run --rm -p 8000:8000 ghcr.io/romangisin/habit-diary:latest
 
 
